@@ -47,10 +47,7 @@ export default function Hero() {
         <div className={styles.right}>
           <div className={styles.photoWrap}>
             {/* Replace src with your actual photo */}
-            <div className={styles.photoPlaceholder}>
-              <span className={styles.photoInitials}>PKC</span>
-              <p className={styles.photoHint}>Replace with your photo</p>
-            </div>
+            <img src="/photo.jpeg" alt="Prateush Sharma" className={styles.photo} />
             <div className={styles.photoCornerTL} />
             <div className={styles.photoCornerBR} />
           </div>
