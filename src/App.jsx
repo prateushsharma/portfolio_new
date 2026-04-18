@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
 import Experience from './components/Experience.jsx'
@@ -22,6 +23,7 @@ export default function App() {
         <Contact />
       </main>
       <Socials />
+      <Analytics />
     </>
   )
 }
