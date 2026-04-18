@@ -1,8 +1,8 @@
 :root {
-  --red: #E8192C;
-  --red-dim: #9B1120;
-  --red-glow: rgba(232, 25, 44, 0.15);
-  --red-border: rgba(232, 25, 44, 0.3);
+  --red: #F5C518;
+  --red-dim: #B8960E;
+  --red-glow: rgba(245, 197, 24, 0.12);
+  --red-border: rgba(245, 197, 24, 0.3);
   --black: #080808;
   --black-2: #0f0f0f;
   --black-3: #161616;
