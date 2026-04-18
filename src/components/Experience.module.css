@@ -1,0 +1,121 @@
+.layout {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 2rem;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid rgba(255,255,255,0.08);
+}
+
+.tab {
+  background: none;
+  border: none;
+  border-left: 2px solid transparent;
+  padding: 12px 20px;
+  text-align: left;
+  cursor: crosshair;
+  transition: border-color 0.2s, background 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-left: -1px;
+}
+
+.tab:hover { background: var(--black-3); }
+
+.tabActive {
+  border-left-color: var(--red);
+  background: var(--black-3);
+}
+
+.tabCompany {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--white);
+}
+
+.tabPeriod {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--white-muted);
+}
+
+.content {
+  animation: fadeUp 0.4s ease forwards;
+  padding: 0.5rem 0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+}
+
+.role {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.company {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--white-dim);
+}
+
+.red { color: var(--red); }
+
+.badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1px solid var(--red-border);
+  color: var(--red);
+  background: var(--red-glow);
+}
+
+.period {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--white-muted);
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.05em;
+}
+
+.desc {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 2;
+  color: var(--white-dim);
+  margin-bottom: 1.5rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 10px;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--white-muted);
+  background: var(--black-3);
+}
+
+@media (max-width: 640px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { flex-direction: row; overflow-x: auto; border-left: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .tab { border-left: none; border-bottom: 2px solid transparent; margin-left: 0; margin-bottom: -1px; white-space: nowrap; }
+  .tabActive { border-bottom-color: var(--red); border-left-color: transparent; }
+}

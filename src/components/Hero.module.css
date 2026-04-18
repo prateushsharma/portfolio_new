@@ -1,0 +1,241 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8rem 0 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: 'BLOCKCHAIN';
+  position: absolute;
+  right: -2rem;
+  top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+  font-family: var(--font-display);
+  font-size: 120px;
+  font-weight: 800;
+  color: rgba(232, 25, 44, 0.04);
+  letter-spacing: 0.2em;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 4rem;
+  align-items: center;
+}
+
+.left {
+  animation: fadeUp 0.8s ease forwards;
+}
+
+.greeting {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--white-dim);
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+}
+
+.red { color: var(--red); }
+
+.name {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 7vw, 88px);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--white);
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.dot { color: var(--red); }
+
+.tagline {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 2;
+  color: var(--white-dim);
+  margin-bottom: 2rem;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 2.5rem;
+}
+
+.skill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 12px;
+  border: 1px solid var(--red-border);
+  color: var(--red);
+  background: var(--red-glow);
+  letter-spacing: 0.05em;
+}
+
+.cta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btnPrimary {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 12px 28px;
+  background: var(--red);
+  color: var(--white);
+  border: 1px solid var(--red);
+  cursor: crosshair;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btnPrimary:hover {
+  background: transparent;
+  color: var(--red);
+}
+
+.btnGhost {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 12px 28px;
+  background: transparent;
+  color: var(--white-dim);
+  border: 1px solid var(--white-muted);
+  cursor: crosshair;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.btnGhost:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+/* Right — photo */
+.right {
+  animation: fadeUp 0.8s 0.15s ease both;
+}
+
+.photoWrap {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.photoPlaceholder {
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--black-3);
+  border: 1px solid var(--red-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.photoInitials {
+  font-family: var(--font-display);
+  font-size: 64px;
+  font-weight: 800;
+  color: var(--red);
+}
+
+.photoHint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--white-muted);
+  letter-spacing: 0.1em;
+}
+
+/* Corner accents */
+.photoCornerTL,
+.photoCornerBR {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+}
+
+.photoCornerTL {
+  top: -6px; left: -6px;
+  border-top: 2px solid var(--red);
+  border-left: 2px solid var(--red);
+}
+
+.photoCornerBR {
+  bottom: -6px; right: -6px;
+  border-bottom: 2px solid var(--red);
+  border-right: 2px solid var(--red);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--red-border);
+  border: 1px solid var(--red-border);
+}
+
+.stat {
+  background: var(--black);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.statNum {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--red);
+}
+
+.statLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--white-muted);
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+/* Scan line */
+.scanLine {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--red), transparent);
+  animation: scan 3s ease-in-out infinite;
+}
+
+@keyframes scan {
+  0%, 100% { opacity: 0.3; transform: scaleX(0.3); }
+  50% { opacity: 1; transform: scaleX(1); }
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .right {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+}
