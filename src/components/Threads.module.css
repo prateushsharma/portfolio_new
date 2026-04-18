@@ -8,91 +8,86 @@
 
 .card {
   background: var(--black);
-  padding: 1.5rem;
-  display: grid;
-  grid-template-columns: 40px 1fr 20px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
   gap: 1rem;
-  align-items: center;
   transition: background 0.2s;
   cursor: crosshair;
   text-decoration: none;
+  border-top: 2px solid transparent;
 }
 
 .card:hover {
   background: var(--black-3);
 }
 
-.card:hover .arrow {
-  color: var(--accent);
-  transform: translate(2px, -2px);
-}
+.cardX { border-top-color: #ffffff; }
+.cardLI { border-top-color: #0A66C2; }
 
-.card:hover .iconWrap {
-  filter: drop-shadow(0 0 8px var(--accent));
-  transform: scale(1.1);
-}
+.cardX:hover { border-top-color: #ffffff; }
+.cardLI:hover { border-top-color: #0A66C2; }
 
-.iconWrap {
+.cardTop {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border: 1px solid rgba(255,255,255,0.1);
-  background: var(--black-3);
-  transition: filter 0.2s, transform 0.2s;
-  flex-shrink: 0;
+  justify-content: space-between;
 }
 
-.body {
-  min-width: 0;
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border: 1px solid;
 }
 
-.top {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin-bottom: 4px;
-  flex-wrap: wrap;
+.badgeX {
+  color: #ffffff;
+  border-color: rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.05);
 }
 
-.platform {
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--white);
+.badgeLI {
+  color: #4da3ff;
+  border-color: rgba(10,102,194,0.4);
+  background: rgba(10,102,194,0.08);
 }
 
-.handle {
+.date {
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--white-muted);
   letter-spacing: 0.05em;
 }
 
-.desc {
+.summary {
   font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 1.7;
+  font-size: 13px;
+  line-height: 2;
   color: var(--white-dim);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  flex: 1;
 }
 
-.arrow {
-  font-size: 16px;
+.cardBottom {
+  margin-top: auto;
+}
+
+.readMore {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
   color: var(--white-muted);
-  transition: color 0.2s, transform 0.2s;
-  align-self: flex-start;
+  transition: color 0.2s;
+}
+
+.card:hover .readMore {
+  color: var(--red);
 }
 
 @media (max-width: 640px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-
-  .desc {
-    white-space: normal;
-  }
+  .grid { grid-template-columns: 1fr; }
 }

@@ -1,25 +1,16 @@
 import styles from './ResearchPapers.module.css'
 
 const PAPERS = [
-  // Add your research papers / articles / blog posts here
   {
-    title: 'Example: Cross-VM Execution Patterns in MoveVM ↔ EVM Bridges',
-    venue: 'Personal Research / Blog',
-    year: '2025',
-    desc: 'Analysis of cross-VM execution semantics when bridging MoveVM and EVM. Covers type system mismatches, gas accounting, and safety guarantees.',
-    tags: ['MoveVM', 'EVM', 'L2', 'VM Design'],
-    link: '#',
-    type: 'Article',
-  },
-  {
-    title: 'Example: ZK Authentication with Chaum-Pedersen over secp256k1',
-    venue: 'Personal Research',
+    title: 'D-RecSys: A Decentralized Recommendation Framework for Web 3.0-Based Content-Sharing Platforms',
+    venue: 'ACM Digital Library',
     year: '2024',
-    desc: 'Deep dive into implementing the Chaum-Pedersen protocol for zero-knowledge authentication with Fiat-Shamir non-interactive transform.',
-    tags: ['ZK Proofs', 'Cryptography', 'Rust'],
-    link: '#',
+    desc: 'Proposes a decentralized recommendation system architecture for Web3 content platforms, addressing trust, censorship resistance, and incentive alignment in peer-to-peer content discovery.',
+    tags: ['Web3', 'Decentralized Systems', 'Recommendation Systems', 'P2P'],
+    link: 'https://dl.acm.org/doi/10.1145/3771093',
     type: 'Paper',
   },
+  // Add more papers / articles here
 ]
 
 export default function ResearchPapers() {

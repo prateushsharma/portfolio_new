@@ -4,20 +4,43 @@ const PROJECTS = [
   {
     id: '01',
     name: 'EthNetLite',
-    desc: 'Ethereum P2P networking stack built from scratch in Rust. Implements Kademlia DHT, ENR records, discv5 peer discovery, RLPx/devp2p handshake, and ETH/66 protocol. Handles fork detection via fork ID.',
-    tags: ['Rust', 'devp2p', 'RLPx', 'discv5', 'Kademlia', 'Tokio'],
-    github: 'https://github.com/yourusername/EthNetLite',
+    desc: 'Ethereum P2P networking stack built from scratch in Rust. Implements Kademlia DHT, ENR, discv5 peer discovery, RLPx/devp2p encrypted transport, and the ETH/66 wire protocol with fork-aware handshaking.',
+    tags: ['Rust', 'Kademlia', 'discv5', 'RLPx', 'devp2p', 'async'],
+    github: 'https://github.com/PrateushSharma/EthNetLite',
     highlight: true,
   },
   {
     id: '02',
     name: 'rust-zkp-chaum-pedersen',
-    desc: 'Zero-knowledge proof authentication system. Implements the Chaum-Pedersen sigma protocol over secp256k1 with Fiat-Shamir transform for non-interactive proofs. Exposes a gRPC/Tonic API.',
-    tags: ['Rust', 'ZK Proofs', 'Chaum-Pedersen', 'secp256k1', 'gRPC', 'Tonic'],
-    github: 'https://github.com/yourusername/rust-zkp-chaum-pedersen',
+    desc: 'Zero-knowledge proof authentication system implementing the Chaum-Pedersen protocol with Fiat-Shamir transform. Full gRPC client/server built with Tonic and Protobuf, using secp256k1 for the group operations.',
+    tags: ['Rust', 'ZKP', 'Chaum-Pedersen', 'gRPC', 'Tonic', 'secp256k1'],
+    github: 'https://github.com/PrateushSharma/rust-zkp-chaum-pedersen',
+    highlight: true,
+  },
+  {
+    id: '03',
+    name: 'reth-exdiff',
+    desc: 'Reorg-safe canonical state-diff and receipt-proof pipeline built as a native Reth Execution Extension. Tracks every account change, every storage write, and every receipt across Ethereum history — branch-aware, fork-aware, and cryptographically anchored to the canonical chain.',
+    tags: ['Rust', 'Reth', 'Ethereum', 'ExEx', 'staged-sync', 'reorg-handling', 'state-diffs', 'receipt-proofs', 'async'],
+    github: 'https://github.com/prateushsharma/reth-exdiff',
     highlight: false,
   },
-  // Add more projects here
+  {
+    id: '04',
+    name: 'AutoPool.BET',
+    desc: 'Multi-chain AI-powered prediction market where pool creators compete alongside players, eliminating the house edge. Confidence-weighted rewards and cross-chain strategy execution redefine decentralized competitive betting.',
+    tags: ['Solidity', 'Chainlink', 'CCIP', 'Cross Chain', 'AI Agent', 'DeFi'],
+    github: 'https://github.com/prateushsharma/AutoPool.BET',
+    highlight: false,
+  },
+  {
+    id: '05',
+    name: 'ZaZa',
+    desc: 'MCP powered no-code AI Agent creator for Blockchain. Build and deploy on-chain agents without writing a single line of smart contract code.',
+    tags: ['Javascript', 'React', 'AI Agent', 'MCP', 'Smart Contract', 'DeFi'],
+    github: 'https://github.com/prateushsharma/ZaZa',
+    highlight: false,
+  },
 ]
 
 export default function Projects() {
