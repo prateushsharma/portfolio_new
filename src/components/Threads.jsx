@@ -2,29 +2,17 @@ import styles from './Threads.module.css'
 
 const THREADS = [
   {
-    platform: 'X',
+    platform: 'LinkedIn',
     date: 'Jan 2025',
-    summary: 'Deep dive into how OP Stack handles cross-domain messaging — why the L2CrossDomainMessenger matters and where most bridges get it wrong.',
-    url: 'https://x.com/yourusername/status/your-post-id', // <-- replace
-  },
-  {
-    platform: 'LinkedIn',
-    date: 'Feb 2025',
-    summary: 'Built a full Ethereum P2P stack from scratch in Rust. Here\'s everything I learned about discv5, RLPx handshakes, and why Kademlia DHT is still underrated.',
-    url: 'https://linkedin.com/posts/your-post-id', // <-- replace
+    summary: 'Made a small but important upgrade to the discovery layer in my Ethereum-inspired P2P stack (EthNetLite).',
+    url: 'https://www.linkedin.com/posts/prateushsharma_feat-integrate-full-cryptographic-enr-into-activity-7444066039283302400-J2eY?utm_source=share&utm_medium=member_desktop&rcm=ACoAADBWWDoB1-vIJBYhSibsfciBAd28earasgQ', // <-- replace
   },
   {
     platform: 'X',
-    date: 'Mar 2025',
-    summary: 'ZK proof systems explained without the math overload — Chaum-Pedersen, Fiat-Shamir transform, and why sigma protocols are the right mental model.',
-    url: 'https://x.com/yourusername/status/your-post-id', // <-- replace
-  },
-  {
-    platform: 'LinkedIn',
-    date: 'Apr 2025',
-    summary: 'My internship at Umi Network: what cross-VM execution between MoveVM and EVM actually looks like in practice, and why it\'s harder than it sounds.',
-    url: 'https://linkedin.com/posts/your-post-id', // <-- replace
-  },
+    date: 'April 2026',
+    summary: 'Most people in blockchain still think in TCP But QUIC changes the game',
+    url:'https://x.com/PrateushSharma/status/2046132618698326016?s=20'
+ },
   // Add more threads here
 ]
 
