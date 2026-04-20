@@ -1,6 +1,7 @@
 .layout {
-  display: grid;
+  display: flex;
   grid-template-columns: 200px 1fr;
+  flex-direction: row;
   gap: 2rem;
 }
 
@@ -133,4 +134,38 @@
 
 .tabActive .tabPreview {
   color: #888;
+}
+@media (max-width: 768px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    flex-direction: row;
+    width: 100%;
+    overflow-x: auto;
+    border-left: none;
+    border-bottom: 1px solid #222;
+    gap: 0;
+  }
+
+  .tab {
+    border-left: none;
+    border-bottom: 3px solid transparent;
+    flex-shrink: 0;
+    padding: 10px 16px;
+  }
+
+  .tabActive {
+    border-left-color: transparent;
+    border-bottom-color: #c8a000;
+  }
+
+  .tabPreview {
+    display: none;
+  }
+
+  .content {
+    width: 100%;
+  }
 }
