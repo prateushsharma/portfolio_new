@@ -4,12 +4,21 @@ import styles from './Experience.module.css'
 const EXPERIENCES = [
   {
     company: 'Umi Network',
-    role: 'Blockchain Engineer Intern',
+    role: 'Blockchain Engineer',
     period: 'Mid–Late 2025',
     type: 'Internship',
     description:
-      'Built cross-VM execution logic bridging MoveVM and EVM. Developed the Umi Agent Kit SDK for programmatic chain interaction. Studied OP Stack internals and contributed to OP-Move design exploration.',
+      'Engineered cross-VM interoperability between MoveVM and EVM by implementing transaction serialization pipelines, ABI encoding/decoding paths, byte-level execution compatibility, and deterministic state propagation across VM boundaries. Built the Umi Agent Kit SDK for programmatic transaction composition, signing, broadcast, and autonomous multi-step on-chain execution. Analyzed OP Stack internals and contributed to OP-Move exploration spanning execution semantics, settlement design, and modular L2 architecture.',
     tags: ['MoveVM', 'EVM', 'OP Stack', 'SDK Design', 'Cross-VM Execution', 'Rust'],
+  },
+  {
+    company: 'AuctionX',
+    role: 'Software Engineer',
+    peried:'Mid late 2024',
+    type: 'Internship',
+    description:
+  'Built a hybrid onchain-offchain auction protocol with Ethereum settlement, smart-contract-based bid escrow/fund management, and a low-latency real-time bidding backend. Developed a concurrency-safe bidding engine in Node.js and Go over WebSockets with atomic bid processing, deterministic state transitions, authenticated session control, and consistent real-time state propagation. Integrated PostgreSQL (Prisma ORM) for persistent state, optimized schema/indexing/query paths for lower peak-time latency, used IPFS for decentralized metadata and media storage, built a React frontend for wallet-connected auction flows, and containerized services with Docker alongside CI/CD pipelines for reliable automated delivery. Also explored private bidding mechanisms and L2-based scaling strategies for blockchain-native auction execution.',
+tags: ['Ethereum', 'Solidity', 'Node.js', 'Go', 'PostgreSQL', 'Prisma', 'WebSockets', 'React', 'IPFS', 'Docker', 'CI/CD', 'L2', 'Web3'],
   },
   // Add more experiences here
 ]
@@ -34,6 +43,7 @@ export default function Experience() {
               >
                 <span className={styles.tabCompany}>{e.company}</span>
                 <span className={styles.tabPeriod}>{e.period}</span>
+                <span className={styles.tabPreview}>{e.description}</span>
               </button>
             ))}
           </div>
