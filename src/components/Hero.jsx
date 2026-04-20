@@ -37,6 +37,9 @@ export default function Hero() {
             <a href="#projects" className={styles.btnPrimary}>
               View Projects
             </a>
+            <a href="/resume.pdf" download="Prateush_Sharma_resume.pdf" className={styles.btnGhost}>
+              Download Resume
+            </a>
             <a href="#contact" className={styles.btnGhost}>
               Get in Touch
             </a>
