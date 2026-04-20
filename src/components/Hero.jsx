@@ -18,7 +18,7 @@ export default function Hero() {
           </p>
 
           <h1 className={styles.name}>
-            Pikachu<span className={styles.dot}>.</span>
+            Prateush Sharma<span className={styles.dot}>.</span>
           </h1>
 
           <p className={styles.tagline}>
