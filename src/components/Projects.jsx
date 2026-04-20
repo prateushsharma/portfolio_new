@@ -41,6 +41,14 @@ const PROJECTS = [
     github: 'https://github.com/prateushsharma/ZaZa',
     highlight: false,
   },
+  {
+    id: '06',
+    name: 'forge-7702',
+    desc:'Developed forge-7702, a developer-focused Foundry library for testing EIP-7702 flows such as delegation, revocation, re-delegation, signed authorizations, and session-key execution. The library abstracts low-level setup into simple one-line helpers for fast and reliable smart contract testing',
+    tags: ['Solidity', 'Foundry', 'EIP-7702', 'Testing', 'Smart Contracts'],
+    github: 'https://github.com/prateushsharma/forge-7702',
+    highlight: true,
+  },
 ]
 
 export default function Projects() {
