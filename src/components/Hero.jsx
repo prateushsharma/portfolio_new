@@ -22,10 +22,10 @@ export default function Hero() {
           </h1>
 
           <p className={styles.tagline}>
-            Building low-level blockchain infra —<br />
-            Ethereum P2P stacks, ZK proof systems,<br />
-            cross-VM execution & L2 tooling.
-          </p>
+  Building low-level blockchain infra —<br />
+  Ethereum P2P stacks, blobs and data availability,<br />
+  DeFi systems, cross-VM execution & L2 tooling.
+</p>
 
           <div className={styles.skills}>
             {SKILLS.map(s => (
