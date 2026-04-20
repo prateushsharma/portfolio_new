@@ -25,7 +25,8 @@ html {
 }
 
 body {
-  background: var(--black);
+  /* transparent so canvas shows through */
+  background: transparent;
   color: var(--white);
   font-family: var(--font-mono);
   overflow-x: hidden;
@@ -42,7 +43,7 @@ a {
 ::-webkit-scrollbar-track { background: var(--black); }
 ::-webkit-scrollbar-thumb { background: var(--red-dim); border-radius: 2px; }
 
-/* Noise overlay */
+/* Noise overlay on top of everything */
 body::before {
   content: '';
   position: fixed;
@@ -88,6 +89,8 @@ body::before {
 section {
   padding: 6rem 0;
   border-bottom: 1px solid rgba(255,255,255,0.05);
+  /* semi-transparent so canvas bleeds through */
+  background: rgba(8, 8, 8, 0.55);
 }
 
 @keyframes fadeUp {
