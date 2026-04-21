@@ -74,7 +74,7 @@ export default function Socials() {
           </div>
 
           <p className={styles.copyright}>
-            © {new Date().getFullYear()} — Built with React + Vite
+            © 
           </p>
         </div>
       </footer>
