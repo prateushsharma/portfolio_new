@@ -7,7 +7,7 @@ const EXPERIENCES = [
 
     role: 'Blockchain Protocol Engineer',
 
-    period: '2025–2026',
+    period: '2026',
 
     type: 'Independent Project',
 

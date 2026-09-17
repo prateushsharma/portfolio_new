@@ -21,7 +21,7 @@ const PROJECTS = [
       'L2'
     ],
 
-    github: 'YOUR_EXTERN_EVM_GITHUB_URL',
+    github: 'https://github.com/ExternEVM',
 
     highlight: true,
   },
