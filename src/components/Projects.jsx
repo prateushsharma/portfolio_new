@@ -162,7 +162,11 @@ export default function Projects() {
 
         <div className={styles.grid}>
           {PROJECTS.map(p => (
-            <div key={p.id} className={`${styles.card} ${p.highlight ? styles.cardHighlight : ''}`}>
+  <div
+    key={p.id}
+    data-analytics-project={p.name}
+    className={`${styles.card} ${p.highlight ? styles.cardHighlight : ''}`}
+  >
               <div className={styles.cardHeader}>
                 <span className={styles.cardId}>{p.id}</span>
                 <a href={p.github} target="_blank" rel="noreferrer" className={styles.cardLink}>
