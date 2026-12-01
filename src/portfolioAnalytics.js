@@ -4,18 +4,25 @@
  * Disabled on localhost.
  */
 
-const token = import.meta.env.VITE_POSTHOG_PROJECT_TOKEN;
+const token = import.meta.env.VITE_POSTHOG_PROJECT_TOKEN?.trim();
 
 const host =
-  import.meta.env.VITE_POSTHOG_HOST ||
+  import.meta.env.VITE_POSTHOG_HOST?.trim() ||
   "https://us.i.posthog.com";
 
 const enabled = Boolean(
   token &&
   !token.startsWith("%") &&
+  !token.includes("REPLACE_WITH") &&
   import.meta.env.PROD &&
+  !["localhost", "127.0.0.1", "[::1]", "::1"].includes(window.location.hostname) &&
   !navigator.doNotTrack?.includes("1")
 );
+
+// Keep SDK initialization and visit milestones stable across React remounts.
+let initialized = false;
+const reachedScrollMilestones = new Set();
+const viewedSections = new Set();
 
 function loadPostHog() {
   // Load PostHog asynchronously.
@@ -172,67 +179,66 @@ function classify(el, label, href) {
  * Track clickable elements across the portfolio.
  */
 function trackClicks() {
-  document.addEventListener(
-    "click",
-    (event) => {
-      const el =
-        event.target instanceof Element
-          ? event.target.closest(
-              'a,button,[role="button"]'
-            )
-          : null;
+  const onClick = (event) => {
+    const el =
+      event.target instanceof Element
+        ? event.target.closest(
+            'a,button,[role="button"]'
+          )
+        : null;
 
-      if (!el) return;
+    if (!el) return;
 
-      const label = labelOf(el);
+    const label = labelOf(el);
 
-      const rawHref =
-        el.getAttribute("href") || "";
+    const rawHref =
+      el.getAttribute("href") || "";
 
-      const category = classify(
-        el,
-        label,
-        rawHref
-      );
+    const category = classify(
+      el,
+      label,
+      rawHref
+    );
 
-      const section =
-        el.closest("section")?.id ||
-        (el.closest("header")
-          ? "header"
-          : "footer");
+    const section =
+      el.closest("section")?.id ||
+      (el.closest("header")
+        ? "header"
+        : "footer");
 
-      const projectCard = el
-        .closest("[data-analytics-project]")
-        ?.getAttribute("data-analytics-project");
+    const projectCard = el
+      .closest("[data-analytics-project]")
+      ?.getAttribute("data-analytics-project");
 
-      // Avoid sending email addresses
-      // or URL query strings.
-      const destination =
-        rawHref.startsWith("mailto:")
-          ? "mailto:"
-          : rawHref.split(/[?#]/)[0];
+    // Avoid sending email addresses
+    // or URL query strings.
+    const destination =
+      rawHref.startsWith("mailto:")
+        ? "mailto:"
+        : rawHref.split(/[?#]/)[0];
 
-      const props = {
-        label,
-        section,
-        destination,
+    const props = {
+      label,
+      section,
+      destination,
 
-        element: el.tagName.toLowerCase(),
+      element: el.tagName.toLowerCase(),
 
-        ...(projectCard
-          ? { project: projectCard }
-          : {}),
-      };
+      ...(projectCard
+        ? { project: projectCard }
+        : {}),
+    };
 
-      capture("portfolio_click", {
-        ...props,
-        category,
-      });
+    capture("portfolio_click", {
+      ...props,
+      category,
+    });
 
-      capture(category, props);
-    },
-    { capture: true }
-  );
+    capture(category, props);
+  };
+
+  document.addEventListener("click", onClick, { capture: true });
+  return () => document.removeEventListener("click", onClick, { capture: true });
 }
 
 /**
@@ -242,9 +248,7 @@ function trackClicks() {
  * per page load.
  */
 function trackScroll() {
-  const reached = new Set();
-
-  let ticking = false;
+  let frameId = null;
 
   const milestones = [
     25,
@@ -255,7 +259,7 @@ function trackScroll() {
   ];
 
   function update() {
-    ticking = false;
+    frameId = null;
 
     const available =
       document.documentElement.scrollHeight -
@@ -276,9 +280,9 @@ function trackScroll() {
     milestones.forEach((milestone) => {
       if (
         percentage >= milestone &&
-        !reached.has(milestone)
+        !reachedScrollMilestones.has(milestone)
       ) {
-        reached.add(milestone);
+        reachedScrollMilestones.add(milestone);
 
         capture("scroll_milestone", {
           depth_percent: milestone,
@@ -288,10 +292,8 @@ function trackScroll() {
   }
 
   function onScroll() {
-    if (!ticking) {
-      ticking = true;
-
-      window.requestAnimationFrame(update);
+    if (frameId === null) {
+      frameId = window.requestAnimationFrame(update);
     }
   }
 
@@ -308,6 +310,12 @@ function trackScroll() {
   );
 
   onScroll();
+
+  return () => {
+    window.removeEventListener("scroll", onScroll);
+    window.removeEventListener("resize", onScroll);
+    if (frameId !== null) window.cancelAnimationFrame(frameId);
+  };
 }
 
 /**
@@ -321,7 +329,7 @@ function trackSections() {
     );
 
   if (!("IntersectionObserver" in window)) {
-    return;
+    return () => {};
   }
 
   const observer =
@@ -329,9 +337,12 @@ function trackSections() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            capture("section_view", {
-              section: entry.target.id,
-            });
+            if (!viewedSections.has(entry.target.id)) {
+              viewedSections.add(entry.target.id);
+              capture("section_view", {
+                section: entry.target.id,
+              });
+            }
 
             observer.unobserve(
               entry.target
@@ -340,26 +351,31 @@ function trackSections() {
         });
       },
       {
-        threshold: 0.2,
+        // A tall projects section may never reach a 20% visible ratio on mobile.
+        threshold: 0,
+        rootMargin: "0px 0px -20% 0px",
       }
     );
 
   sections.forEach((section) => {
-    observer.observe(section);
+    if (!viewedSections.has(section.id)) observer.observe(section);
   });
+
+  return () => observer.disconnect();
 }
 
 /**
- * Initialize everything.
+ * Call from a React effect after the portfolio sections have mounted.
+ * The SDK initializes once; each mount owns and cleans up its listeners.
  */
 export function initPortfolioAnalytics() {
   if (!enabled) return;
 
-  loadPostHog();
+  if (!initialized) {
+    loadPostHog();
+    initialized = true;
+  }
 
-  trackClicks();
-
-  trackScroll();
-
-  trackSections();
+  const cleanups = [trackClicks(), trackScroll(), trackSections()];
+  return () => cleanups.forEach((cleanup) => cleanup());
 }
