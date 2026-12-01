@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { initPortfolioAnalytics } from './portfolioAnalytics.js'
 import BlockchainBackground from './components/BlockchainBackground.jsx'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
@@ -10,6 +12,10 @@ import Contact from './components/Contact.jsx'
 import Socials from './components/Socials.jsx'
 
 export default function App() {
+  // Effects run after the sections exist in the DOM. React also calls the
+  // returned cleanup before remounting in StrictMode.
+  useEffect(() => initPortfolioAnalytics(), [])
+
   return (
     <>
       {/* z-index: 0 — stays fixed in background always */}

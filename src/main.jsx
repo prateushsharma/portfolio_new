@@ -5,13 +5,6 @@ import App from "./App.jsx";
 
 import "./styles/global.css";
 
-import {
-  initPortfolioAnalytics
-} from "./portfolioAnalytics.js";
-
-// Initialize private tracking
-initPortfolioAnalytics();
-
 ReactDOM.createRoot(
   document.getElementById("root")
 ).render(
